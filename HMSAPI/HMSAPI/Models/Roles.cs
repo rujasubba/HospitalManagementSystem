@@ -7,6 +7,8 @@
         public const string Receptionist = "Receptionist";
         public const string Patient = "Patient";
 
+        // Anyone who registers on their own is a Patient.
+        // Staff accounts are created by an Admin (POST api/auth/staff).
         public const string Default = Patient;
 
         public static readonly string[] Staff = { Admin, Doctor, Receptionist };

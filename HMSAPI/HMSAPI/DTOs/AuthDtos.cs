@@ -2,6 +2,7 @@
 
 namespace HMSAPI.DTOs
 {
+    // Public self-registration: creates a login AND the patient record behind it
     public class RegisterDto
     {
         [Required, StringLength(100)]
@@ -17,12 +18,13 @@ namespace HMSAPI.DTOs
         public DateTime? DateOfBirth { get; set; }
 
         [Required]
-        public string Gender { get; set; } = string.Empty; 
+        public string Gender { get; set; } = string.Empty; // Male, Female, Other
 
         [StringLength(30)]
         public string? Phone { get; set; }
     }
 
+    // Admin-only: creates a staff login (no patient record)
     public class CreateStaffDto
     {
         [Required, StringLength(100)]
